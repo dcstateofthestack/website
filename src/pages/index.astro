@@ -5,7 +5,7 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import VideoGrid from '../components/VideoGrid.astro';
 import "../styles/global.css";
-import logo from '../assets/logo-landscape.png';
+import logo from '../assets/logo-forever.png';
 import { getVideos, PLAYLIST_2026 } from '../lib/videos';
 
 const videos = await getVideos(2026);
@@ -27,7 +27,7 @@ const videos = await getVideos(2026);
 			<p class="text-sm text-gray-400 italic mb-6">Formerly DevOpsDays DC</p>
 
 			<!-- Logo -->
-			<img src={logo.src} alt="DC State of the Stack 2026 — Shipping Software in the Age of AI" class="mx-auto w-full mb-6" />
+			<img src={logo.src} width={logo.width} height={logo.height} alt="DC State of the Stack" class="mx-auto w-full h-auto mb-6" />
 
 			<!-- Tagline + Description condensed -->
 			<p class="text-lg sm:text-xl text-teal font-medium mb-3 max-w-2xl mx-auto">

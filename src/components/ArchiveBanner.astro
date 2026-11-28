@@ -1,5 +1,6 @@
 ---
-/** Notice shown at the top of every /2026 archive page. */
+/** Header shown at the top of every /2026 archive page: archive notice + the 2026 event logo. */
+import logo2026 from '../assets/logo-landscape.png';
 ---
 
 <div class="bg-navy text-white text-sm">
@@ -13,4 +14,15 @@
 			Watch the talks &rarr;
 		</a>
 	</div>
+</div>
+<div class="bg-white px-4 pt-4">
+	<a href="/2026" class="block max-w-2xl mx-auto" aria-label="DC State of the Stack 2026 archive home">
+		<img
+			src={logo2026.src}
+			width={logo2026.width}
+			height={logo2026.height}
+			alt="DC State of the Stack 2026 — Shipping Software in the Age of AI"
+			class="w-full h-auto"
+		/>
+	</a>
 </div>
