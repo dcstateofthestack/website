@@ -1,0 +1,87 @@
+---
+export const prerender = true;
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import ArchiveBanner from '../../components/ArchiveBanner.astro';
+import "../../styles/global.css";
+import { getCollection } from 'astro:content';
+
+const allSponsors = await getCollection('sponsors');
+
+const tiers = [
+	{ key: 'platinum', label: 'Platinum Sponsors' },
+	{ key: 'gold', label: 'Gold Sponsors' },
+	{ key: 'silver', label: 'Silver Sponsors' },
+	{ key: 'digital', label: 'Digital Sponsors' },
+	{ key: 'closed-caption', label: 'Closed Captioning Sponsor' },
+	{ key: 'lanyard', label: 'Lanyard Sponsor' },
+	{ key: 'breakfast', label: 'Breakfast Sponsors' },
+	{ key: 'lunch', label: 'Lunch Sponsors' },
+	{ key: 'break', label: 'Break Sponsors' },
+	{ key: 'social', label: 'Social Sponsors' },
+	{ key: 'community', label: 'Community Sponsors' },
+] as const;
+
+// Only show tiers that actually had sponsors in 2026.
+const filledTiers = tiers
+	.map((tier) => ({
+		...tier,
+		sponsors: allSponsors
+			.filter((s) => s.data.tier === tier.key)
+			.sort((a, b) => a.data.name.localeCompare(b.data.name)),
+	}))
+	.filter((tier) => tier.sponsors.length > 0);
+---
+
+<Layout title="2026 Sponsors — DC State of the Stack" description="Thank you to the sponsors who made DC State of the Stack 2026 possible.">
+	<Nav currentPage="/2026" />
+	<ArchiveBanner />
+
+	<section class="py-16 px-4 bg-white flex-1">
+		<div class="max-w-5xl mx-auto">
+			<div class="text-center mb-12">
+				<h1 class="text-4xl font-bold mb-4 text-navy">Thank You to Our 2026 Sponsors</h1>
+				<div class="w-16 h-1 bg-teal mx-auto mb-6"></div>
+				<p class="text-gray-600 text-lg max-w-2xl mx-auto">
+					DC State of the Stack is community-driven and sponsor-supported. These organizations made the 2026 conference possible.
+				</p>
+			</div>
+
+			<div class="space-y-12">
+				{filledTiers.map(({ key, label, sponsors }) => (
+					<div>
+						<div class="flex items-center gap-3 mb-6 pb-2 border-b border-slate-400">
+							<h2 class="text-xl font-bold text-teal">{label}</h2>
+						</div>
+						<div class={`grid gap-6 ${key === 'platinum' ? 'grid-cols-2 md:grid-cols-3' : key === 'gold' ? 'grid-cols-2 md:grid-cols-4' : 'grid-cols-3 md:grid-cols-5'}`}>
+							{sponsors.map((sponsor) => {
+								const content = sponsor.data.logo ? (
+									<img src={sponsor.data.logo.src} alt={sponsor.data.name} class="h-full max-w-full object-contain" />
+								) : (
+									<span class="text-navy font-semibold text-center">{sponsor.data.name}</span>
+								);
+								const cardClass = 'bg-gray-50 border border-gray-100 rounded-xl p-6 flex items-center justify-center h-[200px] max-h-[200px]';
+								return sponsor.data.url ? (
+									<a href={sponsor.data.url} target="_blank" rel="noopener" class={`${cardClass} hover:border-teal hover:shadow-sm transition-all`}>
+										{content}
+									</a>
+								) : (
+									<div class={cardClass}>{content}</div>
+								);
+							})}
+						</div>
+					</div>
+				))}
+			</div>
+
+			<div class="mt-16 text-center bg-gray-50 border border-gray-200 rounded-2xl p-8">
+				<p class="text-navy font-semibold mb-2">Interested in supporting DC State of the Stack?</p>
+				<p class="text-gray-600 text-sm mb-4">We'd love to hear from you.</p>
+				<a href="mailto:sponsors@dcstateofthestack.org" class="inline-block bg-teal text-white font-semibold px-6 py-2.5 rounded-lg hover:bg-teal-dark transition-colors">Contact our sponsorship team</a>
+			</div>
+		</div>
+	</section>
+
+	<Footer />
+</Layout>

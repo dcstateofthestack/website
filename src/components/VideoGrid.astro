@@ -1,0 +1,66 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+	videos: CollectionEntry<'videos'>[];
+	playlistId: string;
+	/** Rendered on the wrapping element so pages can anchor to it (e.g. /2026#videos). */
+	id?: string;
+	class?: string;
+}
+
+const { videos, playlistId, id, class: className } = Astro.props;
+const playlistUrl = `https://www.youtube.com/playlist?list=${playlistId}`;
+---
+
+<div id={id} class:list={['w-full scroll-mt-20', className]}>
+	<ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
+		{videos.map((video) => {
+			const { title, speaker, youtubeId, keynote } = video.data;
+			const label = speaker ? `${speaker} — ${title}` : title;
+			return (
+				<li>
+					<a
+						href={`https://www.youtube.com/watch?v=${youtubeId}&list=${playlistId}`}
+						target="_blank"
+						rel="noopener"
+						aria-label={`Watch on YouTube: ${label} (opens in a new tab)`}
+						class="group flex flex-col h-full bg-white border border-gray-200 rounded-xl overflow-hidden hover:border-teal hover:shadow-md transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal"
+					>
+						<div class="relative aspect-video bg-gray-100">
+							<img
+								src={`https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`}
+								alt=""
+								width="480"
+								height="360"
+								loading="lazy"
+								decoding="async"
+								class="absolute inset-0 w-full h-full object-cover"
+							/>
+							<span class="absolute bottom-2 right-2 w-10 h-10 rounded-full bg-navy group-hover:bg-pink-dark flex items-center justify-center shadow transition-colors" aria-hidden="true">
+								<svg class="w-5 h-5 text-white ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+							</span>
+						</div>
+						<div class="flex-1 p-4">
+							{keynote && (
+								<p class="text-pink-dark font-bold text-xs uppercase tracking-wider mb-1">Keynote</p>
+							)}
+							<h3 class="text-navy font-semibold leading-snug group-hover:text-teal transition-colors">{title}</h3>
+							{speaker && <p class="text-gray-600 text-sm mt-1">{speaker}</p>}
+						</div>
+					</a>
+				</li>
+			);
+		})}
+	</ul>
+	<p class="text-center mt-8">
+		<a
+			href={playlistUrl}
+			target="_blank"
+			rel="noopener"
+			class="inline-block bg-teal text-white font-semibold px-6 py-3 rounded-lg hover:bg-teal-dark transition-colors"
+		>
+			Watch the full playlist on YouTube &rarr;
+		</a>
+	</p>
+</div>
