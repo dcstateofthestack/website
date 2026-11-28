@@ -1,5 +1,15 @@
 ---
 import Analytics from "../components/Analytics.astro";
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = 'DC State of the Stack',
+	description = 'DC State of the Stack — a community-driven technology conference in Washington, DC. Watch the talks from 2026: Shipping Software in the Age of AI.',
+} = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -11,15 +21,15 @@ import Analytics from "../components/Analytics.astro";
 		<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
 		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 		<meta name="generator" content={Astro.generator} />
-		<meta name="description" content="DC State of the Stack 2026 — Shipping Software in the Age of AI. September 16-17, 2026 in Washington, DC." />
-		<title>DC State of the Stack 2026</title>
-		<meta property="og:title" content="DC State of the Stack 2026" />
-		<meta property="og:description" content="DC State of the Stack 2026 — Shipping Software in the Age of AI. September 16-17, 2026 in Washington, DC." />
+		<meta name="description" content={description} />
+		<title>{title}</title>
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
 		<meta property="og:image" content="https://dcstateofthestack.org/sharing.png" />
 		<meta property="og:type" content="website" />
 		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:title" content="DC State of the Stack 2026" />
-		<meta name="twitter:description" content="DC State of the Stack 2026 — Shipping Software in the Age of AI. September 16-17, 2026 in Washington, DC." />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content="https://dcstateofthestack.org/sharing.png" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

@@ -72,6 +72,32 @@ export default config({
         }),
       },
     }),
+    videos: collection({
+      label: 'Videos',
+      slugField: 'title',
+      path: 'src/content/videos/*',
+      schema: {
+        title: fields.slug({ name: { label: 'Title' } }),
+        speaker: fields.text({ label: 'Speaker(s)' }),
+        youtubeId: fields.text({
+          label: 'YouTube video ID',
+          description: 'The 11-character ID after "watch?v=" in the YouTube URL.',
+          validation: {
+            isRequired: true,
+            pattern: {
+              regex: /^[A-Za-z0-9_-]{11}$/,
+              message: 'Must be the 11-character YouTube video ID (letters, numbers, - and _ only).',
+            },
+          },
+        }),
+        year: fields.integer({ label: 'Event year', defaultValue: 2026, validation: { isRequired: true } }),
+        keynote: fields.checkbox({ label: 'Keynote', defaultValue: false }),
+        order: fields.integer({
+          label: 'Order',
+          description: 'Position in the video grid — keynotes come first, then lower numbers first.',
+        }),
+      },
+    }),
     organizers: collection({
       label: 'Organizers',
       slugField: 'name',

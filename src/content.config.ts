@@ -57,4 +57,16 @@ const eventsWeLove = defineCollection({
     }),
 });
 
-export const collections = { speakers, sponsors, organizers, eventsWeLove };
+const videos = defineCollection({
+  loader: glob({ pattern: '**/*.yaml', base: './src/content/videos' }),
+  schema: z.object({
+    title: z.string(),
+    speaker: z.string().optional(),
+    youtubeId: z.string().regex(/^[A-Za-z0-9_-]{11}$/),
+    year: z.number().int(),
+    keynote: z.boolean().optional(),
+    order: z.number().optional(),
+  }),
+});
+
+export const collections = { speakers, sponsors, organizers, eventsWeLove, videos };

@@ -1,0 +1,28 @@
+---
+/** Header shown at the top of every /2026 archive page: archive notice + the 2026 event logo. */
+import logo2026 from '../assets/logo-landscape.png';
+---
+
+<div class="bg-navy text-white text-sm">
+	<div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-col sm:flex-row items-center justify-center gap-x-3 gap-y-1 text-center">
+		<p>
+			<span class="font-semibold">2026 archive</span>
+			<span aria-hidden="true">&middot;</span> Sep 16&ndash;17, 2026
+			<span aria-hidden="true">&middot;</span> American Red Cross, Washington, DC
+		</p>
+		<a href="/2026#videos" class="font-semibold underline decoration-light-pink decoration-2 underline-offset-4 hover:decoration-white">
+			Watch the talks &rarr;
+		</a>
+	</div>
+</div>
+<div class="bg-white px-4 pt-4">
+	<a href="/2026" class="block max-w-2xl mx-auto" aria-label="DC State of the Stack 2026 archive home">
+		<img
+			src={logo2026.src}
+			width={logo2026.width}
+			height={logo2026.height}
+			alt="DC State of the Stack 2026 — Shipping Software in the Age of AI"
+			class="w-full h-auto"
+		/>
+	</a>
+</div>

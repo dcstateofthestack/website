@@ -3,13 +3,12 @@ export const prerender = true;
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import KeynoteCarousel from '../components/KeynoteCarousel.astro';
-import BookGiveawayCTA from '../components/BookGiveawayCTA.astro';
+import VideoGrid from '../components/VideoGrid.astro';
 import "../styles/global.css";
-import logo from '../assets/logo-landscape.png';
-import { getKeynotes } from '../lib/keynotes';
+import logo from '../assets/logo-forever.png';
+import { getVideos, PLAYLIST_2026 } from '../lib/videos';
 
-const keynotes = await getKeynotes();
+const videos = await getVideos(2026);
 ---
 
 <Layout>
@@ -28,7 +27,7 @@ const keynotes = await getKeynotes();
 			<p class="text-sm text-gray-400 italic mb-6">Formerly DevOpsDays DC</p>
 
 			<!-- Logo -->
-			<img src={logo.src} alt="DC State of the Stack 2026 — Shipping Software in the Age of AI" class="mx-auto w-full mb-6" />
+			<img src={logo.src} width={logo.width} height={logo.height} alt="DC State of the Stack" class="mx-auto w-full h-auto mb-6" />
 
 			<!-- Tagline + Description condensed -->
 			<p class="text-lg sm:text-xl text-teal font-medium mb-3 max-w-2xl mx-auto">
@@ -38,77 +37,26 @@ const keynotes = await getKeynotes();
 				A community-driven technology conference rooted in the DC region, bringing together practitioners from engineering, operations, security, product, and adjacent disciplines to explore how real systems work in the real world. Each year, we engage with the technologies and practices shaping our industry — grounded in experience, tradeoffs, and real constraints. <span class="text-navy font-medium">Substance over spectacle. Learning that carries forward into everyday work.</span>
 			</p>
 
-			<a href="/registration"
-			   class="block w-full max-w-2xl mx-auto bg-pink text-white font-semibold px-5 py-3 rounded-lg hover:bg-pink-dark transition-colors text-center mb-8">
-				Register Now &rarr;
+			<a href="#videos"
+			   class="block w-full max-w-2xl mx-auto bg-pink text-white font-semibold px-5 py-3 rounded-lg hover:bg-pink-dark transition-colors text-center mb-12">
+				Watch the 2026 talks &darr;
 			</a>
+		</div>
 
-			<!-- Event details cards -->
-			<div class="grid grid-cols-4 gap-3 max-w-2xl mx-auto mb-8">
-				<div class="bg-white border border-gray-200 rounded-xl px-4 py-3">
-					<div class="text-teal font-bold text-xs uppercase tracking-wider mb-0.5">When</div>
-					<div class="text-navy font-semibold">Sep 16-17, 2026</div>
-				</div>
-				<a href="https://maps.google.com/?q=1730+E+St+NW,+Washington,+DC+20006" target="_blank" rel="noopener" class="col-span-2 bg-white border border-gray-200 rounded-xl px-4 py-3 hover:border-pink hover:shadow-sm transition-all">
-					<div class="text-pink font-bold text-xs uppercase tracking-wider mb-0.5">Where</div>
-					<div class="text-navy font-semibold">American Red Cross</div>
-					<div class="text-navy text-sm">1730 E St NW, Washington, DC 20006</div>
-				</a>
-				<div class="bg-white border border-gray-200 rounded-xl px-4 py-3">
-					<div class="text-teal font-bold text-xs uppercase tracking-wider mb-0.5">Who</div>
-					<div class="text-navy font-semibold">You</div>
-				</div>
-			</div>
+		<!-- 2026 talks -->
+		<div class="relative z-10 max-w-6xl mx-auto px-6 pb-10 text-center">
+			<h2 id="videos" class="scroll-mt-20 text-3xl font-bold text-navy mb-3">2026 Talks</h2>
+			<div class="w-16 h-1 bg-teal mx-auto mb-4"></div>
+			<p class="text-gray-600 max-w-2xl mx-auto mb-10">
+				Every session from DC State of the Stack 2026: <span class="text-navy font-medium">Shipping Software in the Age of AI</span>.
+			</p>
+			<VideoGrid videos={videos} playlistId={PLAYLIST_2026} />
+			<p class="mt-6">
+				<a href="/2026" class="text-teal font-semibold underline underline-offset-4 hover:text-teal-dark">Browse the full 2026 archive &rarr;</a>
+			</p>
+		</div>
 
-			<!-- 2026 Theme -->
-			<div class="bg-gradient-to-br from-teal to-pink rounded-2xl px-8 py-10 max-w-2xl mx-auto mb-10 text-center text-white shadow-sm">
-				<p class="text-xs font-bold uppercase tracking-[0.2em] mb-4 text-white/80">2026 Theme</p>
-				<h2 class="text-3xl sm:text-4xl font-bold mb-5 leading-tight">Shipping Software in the Age of AI</h2>
-				<p class="text-base sm:text-lg leading-relaxed text-white/95 max-w-xl mx-auto">
-					AI is reshaping how software is designed, built, operated, and governed — sometimes in useful ways, sometimes not. This year's program looks at what's actually happening in practice across the stack: where AI is earning its place in real systems, where it isn't, and what's changing for the people doing the work.
-				</p>
-			</div>
-
-			<!-- Keynotes -->
-			<KeynoteCarousel keynotes={keynotes} />
-
-			<!-- Free book with registration -->
-			<BookGiveawayCTA class="max-w-2xl mb-10" cta={false} />
-
-			<!-- Registration Banner -->
-			<div class="bg-pink/10 border border-pink/30 rounded-2xl px-6 py-5 max-w-2xl mx-auto mb-4 text-left">
-				<div class="flex items-start gap-4">
-					<div class="flex-1">
-						<p class="text-pink-dark font-bold text-xs uppercase tracking-wider mb-1">Registration — Now Open</p>
-						<p class="text-navy font-semibold text-lg mb-1">Grab your ticket before they're gone.</p>
-						<p class="text-gray-600 text-sm leading-relaxed mb-3">
-							Join us September 16-17, 2026 in Washington, DC for two days of real talk from practitioners. Early bird pricing available now.
-						</p>
-						<a href="/registration"
-						   class="inline-block bg-pink text-white text-sm font-semibold px-5 py-2 rounded-lg hover:bg-pink-dark transition-colors">
-							Register Now &rarr;
-						</a>
-					</div>
-				</div>
-			</div>
-
-			<!-- Sponsor Banner -->
-			<div class="bg-navy/5 border border-navy/20 rounded-2xl px-6 py-5 max-w-2xl mx-auto mb-10 text-left">
-				<div class="flex items-start gap-4">
-					<div class="flex-1">
-						<p class="text-navy font-bold text-xs uppercase tracking-wider mb-1">Sponsorship — Now Available</p>
-						<p class="text-navy font-semibold text-lg mb-1">Be part of something that matters.</p>
-						<p class="text-gray-600 text-sm leading-relaxed mb-3">
-							Sponsoring DC State of the Stack is an opportunity to engage with practitioners who care deeply about how systems actually work — engineers, operators, and leaders from across the DC region doing serious technical work.
-						</p>
-						<a href="/sponsors"
-						   class="inline-block bg-navy text-white text-sm font-semibold px-5 py-2 rounded-lg hover:bg-navy/80 transition-colors">
-							Become a Sponsor &rarr;
-						</a>
-					</div>
-				</div>
-			</div>
-
+		<div class="relative z-10 max-w-4xl mx-auto px-6 pb-10 text-center">
 			<!-- Topics preview -->
           <div class="pt-12 border-t border-white/10">
             <p class="text-sm text-slate-600 uppercase tracking-wider font-semibold mb-6">Exploring the Full Stack</p>

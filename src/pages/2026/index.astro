@@ -1,0 +1,58 @@
+---
+export const prerender = true;
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import ArchiveBanner from '../../components/ArchiveBanner.astro';
+import Theme2026 from '../../components/Theme2026.astro';
+import VideoGrid from '../../components/VideoGrid.astro';
+import KeynoteCarousel from '../../components/KeynoteCarousel.astro';
+import "../../styles/global.css";
+import { getVideos, PLAYLIST_2026 } from '../../lib/videos';
+import { getKeynotes } from '../../lib/keynotes';
+
+const videos = await getVideos(2026);
+const keynotes = await getKeynotes();
+
+const sections = [
+	{ href: '/2026/program', title: 'Program', desc: 'The keynotes and the full two-day schedule.' },
+	{ href: '/2026/speakers', title: 'Speakers', desc: 'The practitioners and leaders who took the stage.' },
+	{ href: '/2026/sponsors', title: 'Sponsors', desc: 'The organizations that made 2026 possible.' },
+];
+---
+
+<Layout title="2026 Archive — DC State of the Stack" description="Videos, program, speakers, and sponsors from DC State of the Stack 2026: Shipping Software in the Age of AI. September 16–17, 2026 at the American Red Cross in Washington, DC.">
+	<Nav currentPage="/2026" />
+	<ArchiveBanner />
+
+	<section class="pt-6 pb-16 px-4 bg-white flex-1">
+		<div class="max-w-6xl mx-auto text-center">
+			<!-- The 2026 logo in ArchiveBanner is the visible heading; keep an h1 for screen readers. -->
+			<h1 class="sr-only">DC State of the Stack 2026</h1>
+			<p class="text-gray-600 mb-10">September 16&ndash;17, 2026 &middot; American Red Cross, 1730 E St NW, Washington, DC</p>
+
+			<Theme2026 class="mb-10" />
+
+			<KeynoteCarousel keynotes={keynotes} />
+
+			<h2 class="text-3xl font-bold text-navy mt-6 mb-3">Watch the Talks</h2>
+			<div class="w-16 h-1 bg-pink mx-auto mb-10"></div>
+			<VideoGrid id="videos" videos={videos} playlistId={PLAYLIST_2026} class="mb-16" />
+
+			<h2 class="text-3xl font-bold text-navy mb-3">Explore the 2026 Event</h2>
+			<div class="w-16 h-1 bg-teal mx-auto mb-10"></div>
+			<ul class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+				{sections.map(({ href, title, desc }) => (
+					<li>
+						<a href={href} class="group block h-full bg-gray-50 border border-gray-200 rounded-xl p-6 hover:border-teal hover:shadow-sm transition-all">
+							<h3 class="text-xl font-bold text-navy group-hover:text-teal transition-colors mb-1">{title} &rarr;</h3>
+							<p class="text-gray-600 text-sm">{desc}</p>
+						</a>
+					</li>
+				))}
+			</ul>
+		</div>
+	</section>
+
+	<Footer />
+</Layout>
