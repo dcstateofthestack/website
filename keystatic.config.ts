@@ -82,7 +82,13 @@ export default config({
         youtubeId: fields.text({
           label: 'YouTube video ID',
           description: 'The 11-character ID after "watch?v=" in the YouTube URL.',
-          validation: { length: { min: 11, max: 11 } },
+          validation: {
+            isRequired: true,
+            pattern: {
+              regex: /^[A-Za-z0-9_-]{11}$/,
+              message: 'Must be the 11-character YouTube video ID (letters, numbers, - and _ only).',
+            },
+          },
         }),
         year: fields.integer({ label: 'Event year', defaultValue: 2026, validation: { isRequired: true } }),
         keynote: fields.checkbox({ label: 'Keynote', defaultValue: false }),
